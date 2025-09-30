@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educate </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+<style>
+  *{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  /*drop down in dropdown*/
+  .dropdown-submenu {
+    position: relative;
+  }
+
+  .dropdown-submenu > .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-top: -1px;
+  }
+
+  .dropdown-submenu:hover > .dropdown-menu {
+    display: block;
+    background-color: white;
+  }
+
+      .carousel-item {
+      height: 50vh; 
+      min-height: 500px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .carousel-caption {
+      bottom: 30%;
+      text-align: left;
+    }
+    .carousel-caption h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .carousel-caption p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    /* fab button */
+    :root{
+      --size:56px;        
+      --bg:#e9620e;
+      --bg-hover:#c73d02;
+      --color:#fff;
+      --shadow:0 6px 18px rgba(0,0,0,0.18);
+      --gap:18px;
+    }
+
+    body{
+      margin:0;
+      font-family:system-ui,Arial,sans-serif;
+      min-height:100vh;
+      background:#f3f4f6;
+    }
+
+    /* Floating Action Button */
+    .fab{
+      position:fixed;
+      right:var(--gap);
+      bottom:var(--gap);
+      width:var(--size);
+      height:var(--size);
+      border-radius:999px;
+      border:none;
+      background:var(--bg);
+      color:var(--color);
+      box-shadow:var(--shadow);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition:transform .12s ease, background .12s ease;
+      font-size:20px;
+    }
+
+    .fab:hover{ transform:translateY(-3px); background:var(--bg-hover); }
+    .fab:active{ transform:translateY(0); }
+
+    /* card about */
+    .about-section {
+      padding: 60px 0;
+      margin-top: 200px;
+    }
+    .about-text h6 {
+      color: #ff5722;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 24px auto;
+    }
+    .about-text h2 {
+      font-weight: 700;
+    }
+    .btn-custom {
+      background-color: #ff5722;
+      color: #fff;
+      border-radius: 5px;
+      padding: 10px 20px;
+    }
+    .btn-custom:hover {
+      background-color: #e64a19;
+      color: #fff;
+    }
+
+    /* courses section */
+    
+    .subjects-section {
+      padding: 60px 0;
+      text-align: center;
+    }
+    .subjects-section h6 {
+      color: #ff5722;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .subjects-section h2 {
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+    .subject-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .subject-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .subject-card:hover img {
+      transform: scale(1.1);
+    }
+    .subject-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+    .subject-card:hover .subject-overlay {
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .subject-overlay h5 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .subject-overlay p {
+      margin: 0;
+      font-size: 14px;
+    }
+    /* course section */
+
+    
+    .courses-section {
+      padding: 60px 0;
+    }
+    .courses-section h6 {
+      color: #ff5722;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .courses-section h2 {
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+    .course-card {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .course-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .course-info {
+      font-size: 14px;
+      color: #6c757d;
+    }
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .course-meta .rating {
+      color: #ff9800;
+      font-weight: bold;
+    }
+    .course-meta .price {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    
+    /* form section */
+    .discount-section {
+      background: url('./images/Man.jpeg') center/cover no-repeat;
+      position: relative;
+      color: #fff;
+      padding: 80px 0;
+    }
+    .discount-overlay {
+      background: rgba(0, 0, 0, 0.7);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .discount-content {
+      position: relative;
+      z-index: 2;
+    }
+    .discount-content h6 {
+      color: #ff5722;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .discount-content h2 {
+      font-weight: 700;
+      margin: 20px 0;
+    }
+    .discount-list li {
+      margin-bottom: 10px;
+    }
+    .discount-list i {
+      color: #ff5722;
+      margin-right: 8px;
+    }
+    .signup-box {
+      background: #ff5722;
+      border-radius: 10px;
+      padding: 30px;
+      color: #fff;
+    }
+    .signup-box h4 {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .signup-box .form-control {
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: none;
+    }
+    .signup-box .btn-custom {
+      background: #4a4fa8;
+      color: #fff;
+      width: 100%;
+      border-radius: 6px;
+      padding: 10px;
+      font-weight: bold;
+    }
+    /* Teachers section */
+     h3 {
+      color: #ff5733;
+      letter-spacing: 2px;
+    }
+    h1 {
+      margin-bottom: 50px;
+    }
+
+    .team-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .teacher {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 220px;
+      transition: transform 0.3s;
+    }
+    .teacher:hover {
+      transform: translateY(-8px);
+    }
+    .teacher-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .teacher-img img {
+      width: 100%;
+      display: block;
+    }
+    /* Hover Overlay */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .teacher-img:hover .overlay {
+      opacity: 1;
+    }
+    .overlay a {
+      color: white;
+      font-size: 20px;
+      background: #ff5733;
+      padding: 10px;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .overlay a:hover {
+      background: #fff;
+      color: #ff5733;
+    }
+    .teacher-info {
+      padding: 15px;
+    }
+    .teacher-info h4 {
+      margin: 10px 0 5px;
+    }
+    .teacher-info p {
+      color: gray;
+      font-size: 14px;
+    }
+
+</style>
+
+</head>
+<body>
+    <div class="container-fluid bg-light p-4" >
+      <div class="row mb-3">
+        <div class="col  mx-5"><b style="font-size: 30px;color: red;">E</b><b style="font-size: 25px;">COURSES</b></div>
+        
+        <div class="col  mx-5">
+          <a href=""><i class="bi bi-geo-alt-fill" style="font-size: 30px; float: left; color: orangered;padding: 5px;"></i></a>
+          <span>Our office</span><br>
+          <span style="font-size: 10px;">123,market street,satara</span>
+        </div>
+        <div class="col  mx-5"><a href=""><i class="bi bi-envelope" style="font-size: 30px; float: left;color: orangered;padding: 5px;"></i></a>
+          <span>Email Us</span><br>
+          <span style="font-size: 10px;">XYZ12@gmail.com</span></div>
+        <div class="col  mx-5"><a href=""><i class="bi bi-telephone" style="font-size: 30px; float: left; color: orangered;padding: 5px;"></i></a>
+          <span>Call Us</span><br>
+          <span style="font-size: 10px;">+919876543210</span></div>
+
+      </div>
+      <div class="row align-items-center">
+  <!-- Column 1: Dropdown -->
+  <div class="col-auto">
+    <div class="dropdown-center">
+      <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 20px; width: 200px;">
+        <i class="bi bi-book-half" style="color: orangered;"> Subjects</i>
+      </button>
+      <ul class="dropdown-menu" style="width: 250px;">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Action two</a></li>
+        <!-- Submenu Dropdown -->
+        <li class="dropdown-submenu position-relative">
+          <a class="dropdown-item dropdown-toggle" href="#">More Subjects</a>
+          <ul class="dropdown-menu" style="top: 0; left: 100%; margin-top: -1px;">
+            <li><a class="dropdown-item" href="#">Math</a></li>
+            <li><a class="dropdown-item" href="#">Science</a></li>
+            <li><a class="dropdown-item" href="#">History</a></li>
+          </ul>
+        </li>
+        <li><a class="dropdown-item" href="#">Action three</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Column 2: Nav Tabs -->
+  <div class="col text-center">
+    <ul class="nav nav-tabs justify-content-center">
+      <li class="nav-item" >
+        <a class="nav-link" href="#" style="color: orangered;">Home</a>
+      </li>
+      <li class="nav-item" >
+        <a class="nav-link" href="#" style="color: orangered;">About</a>
+      </li>
+      <li class="nav-item" >
+        <a class="nav-link" href="#" style="color: orangered;">Courses</a>
+      </li>
+      <li class="nav-item" >
+        <a class="nav-link" href="#" style="color: orangered;">Teachers</a>
+      </li>
+      <!-- Dropdown -->
+      <li class="nav-item dropdown" >
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" style="color: orangered;">
+          Blog
+        </a>
+        <ul class="dropdown-menu" >
+          <li><a class="dropdown-item" href="#" style="color: orangered;">Latest Posts</a></li>
+          <li><a class="dropdown-item" href="#" style="color: orangered;">Categories</a></li>
+          <li><a class="dropdown-item" href="#" style="color: orangered;">Archives</a></li>
+        </ul>
+      </li>
+      <li class="nav-item" >
+        <a class="nav-link" href="#" style="color: orangered;">Contact</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Column 3: Join Now Button -->
+  <div class="col-auto">
+    <a href="#" class="btn btn-warning " style="background-color: orangered;">
+      Join Now
+    </a>
+  </div>
+</div>
+<!-- Carousel -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active" style="background-image: url('./images/0ee80649-68be-43be-96b3-e4a8d981a420.jpeg');">
+      <div class="carousel-caption d-none d-md-block">
+        <p class="text-uppercase fw-bold">Best Online Courses</p>
+        <h1>New Way To Learn <br> From Home</h1>
+        <a href="#" class="btn btn-danger btn-lg">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item" style="background-image: url('./images/77b02e27-0b06-4a2a-b0d9-3e0793b1fc11.jpeg);">
+      <div class="carousel-caption d-none d-md-block">
+        <p class="text-uppercase fw-bold">Learn Anytime</p>
+        <h1>Upgrade Your Skills <br> With Top Teachers</h1>
+        <a href="#" class="btn btn-danger btn-lg">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item" style="background-image: url('./images/Running\ a\ business\ is\ hard_\ No\ customers_\ Too\ much….jpeg);">
+      <div class="carousel-caption d-none d-md-block">
+        <p class="text-uppercase fw-bold">Join Thousands</p>
+        <h1>Start Your Learning <br> Journey Today</h1>
+        <a href="#" class="btn btn-danger btn-lg">Join Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- fab   -->
+  <button class="fab" aria-label="Create new">
+    
+    ^
+  </button>
+
+
+  <!-- card -->
+
+
+   <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left Column (Image) -->
+        <div class="col-md-6 text-center">
+          <img src="./images/Running a business is hard_ No customers_ Too much….jpeg" alt="About Us" class="img-fluid rounded shadow">
+        </div>
+
+        <!-- Right Column (Text) -->
+        <div class="col-md-6 about-text">
+          <h6>About Us</h6>
+          <h2>Innovative Way To Learn</h2>
+          <p>
+            Aliquam accumsan elit nonummy sit amet. Duis sit amet est. Sed dapibus laoreet est. 
+            Etiam tincidunt. Suspendisse potenti. Praesent sit amet ligula id libero cursus varius. 
+            Suspendisse potenti. Etiam tincidunt.  Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur culpa ratione sequi beatae iste natus ducimus ut doloremque? Adipisci voluptates aperiam velit officiis. Quidem, esse vero accusamus dolor ipsa voluptatibus expedita quaerat in impedit voluptate culpa accusantium ratione et laboriosa Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati consequuntur quas nisi earum autem dignissimos eos repellendus recusandae saepe veniam, facere ipsam suscipit, nobis voluptatum similique distinctio ducimus adipisci sit minus sed iste! Deleniti praesentium, illum eveniet rerum dolore est. Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus tempora itaque suscipit ut eveniet pariatur ea error odit sint sapiente autem reiciendis nulla nihil quisquam, natus perferendis aspernatur, nisi officia?Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum rem sint saepe earum, iusto quas.
+          </p>
+          <a href="#" class="btn btn-custom">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="subjects-section">
+    <div class="container">
+      <h6>Subjects</h6>
+      <h2>Explore Top Subjects</h2>
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/Man.jpeg" alt="Web Design">
+            <div class="subject-overlay">
+              <h5>Web Design</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/Man.jpeg" alt="Development">
+            <div class="subject-overlay">
+              <h5>Development</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/Best of Back to School_ 15 A+ Submissions to Our….jpeg" alt="Game Design">
+            <div class="subject-overlay">
+              <h5>Game Design</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/77b02e27-0b06-4a2a-b0d9-3e0793b1fc11.jpeg" alt="Apps Design">
+            <div class="subject-overlay">
+              <h5>Apps Design</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/Photo free back to school 3d animation c….jpeg" alt="Marketing">
+            <div class="subject-overlay">
+              <h5>Marketing</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/c62ee2d5-4621-4424-8f4e-1644dab50c63.jpeg" alt="Research">
+            <div class="subject-overlay">
+              <h5>Research</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 7 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/1b87c9ea-2de1-4da3-b5ef-5dcbf7626c5d.jpeg" alt="Content Writing">
+            <div class="subject-overlay">
+              <h5>Content Writing</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 8 -->
+        <div class="col-md-3 col-sm-6">
+          <div class="subject-card">
+            <img src="./images/c62ee2d5-4621-4424-8f4e-1644dab50c63.jpeg" alt="SEO">
+            <div class="subject-overlay">
+              <h5>SEO</h5>
+              <p>100 Courses</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- paid Courses Section -->
+  
+  <section class="courses-section">
+    <div class="container">
+      <div class="text-center">
+        <h6>Courses</h6>
+        <h2>Our Popular Courses</h2>
+      </div>
+      <div class="row g-4">
+        <!-- Course Card 1 -->
+        <div class="col-md-4">
+          <div class="course-card">
+            <img src="./images/1b87c9ea-2de1-4da3-b5ef-5dcbf7626c5d.jpeg" alt="Course">
+            <div class="p-3">
+              <div class="d-flex justify-content-between course-info">
+                <span><i class="bi bi-people"></i> 25 Students</span>
+                <span><i class="bi bi-clock"></i> 01h 30m</span>
+              </div>
+              <h5 class="mt-2">Web design & development courses for beginner</h5>
+              <div class="course-meta">
+                <span class="rating"><i class="bi bi-star-fill"></i> 4.5 (250)</span>
+                <span class="price">$99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Course Card 2 -->
+        <div class="col-md-4">
+          <div class="course-card">
+            <img src="./images/Photo exam with school student having a….jpeg" alt="Course">
+            <div class="p-3">
+              <div class="d-flex justify-content-between course-info">
+                <span><i class="bi bi-people"></i> 25 Students</span>
+                <span><i class="bi bi-clock"></i> 01h 30m</span>
+              </div>
+              <h5 class="mt-2">Web design & development courses for beginner</h5>
+              <div class="course-meta">
+                <span class="rating"><i class="bi bi-star-fill"></i> 4.5 (250)</span>
+                <span class="price">$99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Course Card 3 -->
+        <div class="col-md-4">
+          <div class="course-card">
+            <img src="./images/Photo free back to school 3d animation c….jpeg" alt="Course">
+            <div class="p-3">
+              <div class="d-flex justify-content-between course-info">
+                <span><i class="bi bi-people"></i> 25 Students</span>
+                <span><i class="bi bi-clock"></i> 01h 30m</span>
+              </div>
+              <h5 class="mt-2">Web design & development courses for beginner</h5>
+              <div class="course-meta">
+                <span class="rating"><i class="bi bi-star-fill"></i> 4.5 (250)</span>
+                <span class="price">$99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Course Card 4 -->
+        <div class="col-md-4">
+          <div class="course-card">
+            <img src="./images/c62ee2d5-4621-4424-8f4e-1644dab50c63.jpeg" alt="Course">
+            <div class="p-3">
+              <div class="d-flex justify-content-between course-info">
+                <span><i class="bi bi-people"></i> 25 Students</span>
+                <span><i class="bi bi-clock"></i> 01h 30m</span>
+              </div>
+              <h5 class="mt-2">Web design & development courses for beginner</h5>
+              <div class="course-meta">
+                <span class="rating"><i class="bi bi-star-fill"></i> 4.5 (250)</span>
+                <span class="price">$99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Course Card 5-->
+        <div class="col-md-4">
+          <div class="course-card">
+            <img src="./images/Best of Back to School_ 15 A+ Submissions to Our….jpeg" alt="Course">
+            <div class="p-3">
+              <div class="d-flex justify-content-between course-info">
+                <span><i class="bi bi-people"></i> 25 Students</span>
+                <span><i class="bi bi-clock"></i> 01h 30m</span>
+              </div>
+              <h5 class="mt-2">Web design & development courses for beginner</h5>
+              <div class="course-meta">
+                <span class="rating"><i class="bi bi-star-fill"></i> 4.5 (250)</span>
+                <span class="price">$99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Course Card 6 -->
+        <div class="col-md-4">
+          <div class="course-card">
+            <img src="./images/Man.jpeg" alt="Course">
+            <div class="p-3">
+              <div class="d-flex justify-content-between course-info">
+                <span><i class="bi bi-people"></i> 25 Students</span>
+                <span><i class="bi bi-clock"></i> 01h 30m</span>
+              </div>
+              <h5 class="mt-2">Web design & development courses for beginner</h5>
+              <div class="course-meta">
+                <span class="rating"><i class="bi bi-star-fill"></i> 4.5 (250)</span>
+                <span class="price">$99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <section class="discount-section">
+    <div class="discount-overlay"></div>
+    <div class="container discount-content">
+      <div class="row align-items-center">
+        <!-- Left Column -->
+        <div class="col-md-7">
+          <h6>Need Any Courses</h6>
+          <h2>30% Off For New Students</h2>
+          <p>
+            Invidunt lorem justo sanctus clita. Erat lorem labore ea, justo dolor lorem ipsum ut sed eos, 
+            ipsum et dolor kasd sit ea justo. Erat justo sed sed diam. Ea et erat ut sed diam sea ipsum est dolor.
+          </p>
+          <ul class="discount-list list-unstyled">
+            <li><i class="bi bi-check-circle-fill"></i> Labore eos amet dolor amet diam</li>
+            <li><i class="bi bi-check-circle-fill"></i> Etsea et sit dolor amet ipsum</li>
+            <li><i class="bi bi-check-circle-fill"></i> Diam dolor diam elitripsum vero</li>
+          </ul>
+        </div>
+        <!-- Right Column (Form) -->
+        <div class="col-md-5">
+          <div class="signup-box">
+            <h4>Sign Up Now</h4>
+            <form>
+              <input type="text" class="form-control" placeholder="Your name">
+              <input type="email" class="form-control" placeholder="Your email">
+              <select class="form-control">
+                <option>Select a course</option>
+                <option>Web Design</option>
+                <option>Development</option>
+                <option>Marketing</option>
+              </select>
+              <button type="submit" class="btn btn-custom mt-2">Sign Up Now</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+      
+
+  <section>
+    <h3>TEACHERS</h3>
+  <h1>Meet Our Teachers</h1>
+
+  <div class="team-container">
+    <div class="teacher">
+      <div class="teacher-img">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+        <div class="overlay">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="teacher-info">
+        <h4>Jhon Doe</h4>
+        <p>Web Designer</p>
+      </div>
+    </div>
+
+    <div class="teacher">
+      <div class="teacher-img">
+        <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="">
+        <div class="overlay">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="teacher-info">
+        <h4>Jhon Doe</h4>
+        <p>Web Designer</p>
+      </div>
+    </div>
+
+    <div class="teacher">
+      <div class="teacher-img">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+        <div class="overlay">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="teacher-info">
+        <h4>Jhon Doe</h4>
+        <p>Web Designer</p>
+      </div>
+    </div>
+
+    <div class="teacher">
+      <div class="teacher-img">
+        <img src="" alt="">
+        <div class="overlay">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="teacher-info">
+        <h4>Jhon Doe</h4>
+        <p>Web Designer</p>
+      </div>
+    </div>
+  </div>
+  </section>
+</body>
+</html>
